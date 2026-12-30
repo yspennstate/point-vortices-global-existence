@@ -1,0 +1,389 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage{array,booktabs,longtable}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{3em}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Om}{\Omega}
+\newcommand{\dd}{\,\mathrm{d}}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+
+\title[Point vortices from almost every initial configuration]{Global existence for planar point vortices\\ from almost every initial configuration}
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership). \textit{E-mail}: \texttt{yitzchak.shmalo@mail.huji.ac.il}}
+\subjclass[2020]{76B47, 37N10, 34A12}
+\keywords{point vortices, Euler equations, vortex collapse, global existence}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+We prove that the point vortex system of the incompressible Euler equations in the plane, with any number of vortices and any non-zero intensities, has a solution for all times from Lebesgue almost every initial configuration. This is Godard-Cadillac's conjecture on the set of collapses in the case of the Euler kernel. Marchioro and Pulvirenti had proved this when no non-empty set of intensities has zero sum, and Godard-Cadillac when no non-empty proper set does. We also bound the measure of the set of initial configurations in a fixed disc, with bounded energy, whose solution leaves a large disc within a given time.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\enlargethispage{3pt}
+
+Let $N\ge1$, let $a_1,\dots,a_N$ be non-zero real numbers, and let $\Om$ be the set of $x=(x_1,\dots,x_N)\in(\R^2)^N$ with $x_i\ne x_j$ for $i\ne j$. Point vortices of intensities $a_i$ in the plane move according to
+\begin{equation}\label{system}
+ \dot x_i=v_i(x)=\sum_{j\ne i}a_jK(x_i-x_j),\qquad K(z)=\frac{z^\perp}{2\pi|z|^2},\qquad (z_1,z_2)^\perp=(-z_2,z_1).
+\end{equation}
+For $x\in\Om$ let $\tau(x)\in(0,\infty]$ be the maximal time of existence in $\Om$, forward in time, of the solution with $x(0)=x$. If $\tau(x)$ is finite, then $\liminf_{t\uparrow\tau(x)}\min_{i\ne j}|x_i(t)-x_j(t)|=0$, since the velocities are bounded while the mutual distances are bounded below. The initial configurations for which this happens at some finite time form the \emph{set of collapses}.
+
+There are solutions of \eqref{system} which collapse, already with three vortices \cite{Aref}. The question is whether the set of collapses has Lebesgue measure zero. We prove that it has, for any number of vortices and any non-zero intensities. The method goes back to Marchioro and Pulvirenti \cite[Chapter~4]{MP}. They integrate, over all initial data, the time derivative of a function of the positions which blows up at a collision, and use that the flow preserves volume. In the plane their theorem assumes that
+\[
+ \sum_{i\in S}a_i\ne0\qquad\text{for every non-empty }S\subset\{1,\dots,N\},
+\]
+which gives a bound on the trajectories which does not depend on how close the vortices come; see \cite[Theorem~2.5 and Proposition~2.1]{GC} and \cite{Zbarsky}. Geldhauser and Romito \cite[Theorem~3.1]{GR} proved the analogue under the same hypothesis for a range of generalized surface quasi-geostrophic kernels. In bounded domains the trajectories cannot escape. D\"urr and Pulvirenti \cite{DP} proved there that collapses of vortices come from a null set, and Donati \cite[Theorem~1.2]{Donati} that, for all intensities and all bounded domains with $C^{2,\alpha}$ boundary, almost every initial configuration leads to no collision between vortices or with the boundary. In the plane, Godard-Cadillac \cite[Theorem~2.7]{GC} showed that it is enough to assume that no non-empty \emph{proper} set $S$ has zero sum, for the Euler kernel and for the surface quasi-geostrophic kernels. He conjectured \cite[Conjecture~2.6]{GC} that no hypothesis on the intensities is needed, and pointed to solutions which become unbounded in finite time as the difficulty. The introduction of \cite{GP} recalls as a classical result of \cite{DP,MP} that almost every initial configuration in the plane gives a unique global solution, and mentions no condition on the intensities there. The theorem of \cite{DP} concerns bounded domains, and the theorem of \cite{MP} in the plane carries the hypothesis displayed above. Growth estimates, and global existence from every initial configuration for some special intensities, are due to Zbarsky \cite{Zbarsky}.
+
+\begin{theorem}\label{main}
+Let $N\ge1$ and let $a_1,\dots,a_N$ be non-zero real numbers. For Lebesgue almost every $x\in\Om$ the solution of \eqref{system} with $x(0)=x$ exists for all $t\in\R$. In particular, the set of collapses has Lebesgue measure zero.
+\end{theorem}
+
+In words, a collision in finite time and an escape to infinity in finite time can only come from a null set of initial data. This is \cite[Conjecture~2.6]{GC} for the Euler kernel. If no non-empty proper set of the intensities has zero sum, this is \cite[Theorem~2.7]{GC}. If $N=3$ and there is such a set, no collision occurs at all, by the conservation of $H$ and of $\sum_{i\ne j}a_ia_j|x_i-x_j|^2$. The new cases therefore have $N\ge4$ and a non-empty proper set of intensities with zero sum, as for $(1,-1,1,1)$. The surface quasi-geostrophic kernels are not covered.
+
+The proof gives a bound on the measure of the initial data which travel far. Write
+\begin{equation}\label{energy}
+ H(x)=-\frac1{2\pi}\sum_{i<j}a_ia_j\log|x_i-x_j|
+\end{equation}
+for the energy, which is conserved by \eqref{system}.
+
+\begin{theorem}\label{escape}
+Let $N\ge2$, $R>0$, $T>0$, $n\ge0$, and let $\delta=\min_ia_i^2/(N^2\max_ia_i^2)$. There are $C$ and $\Lambda_0$, depending only on $N$, $a_1,\dots,a_N$, $R$, $T$ and $n$, such that for every $\Lambda\ge\Lambda_0$ the set of $x\in\Om$ with $\max_i|x_i|<R$ and $|H(x)|\le n$ for which $\max_i|x_i(t)|>2\Lambda$ at some $t<\min(T,\tau(x))$ has measure at most
+\[
+ C\,(\log\Lambda)^{\lfloor N/2\rfloor}\,\Lambda^{-2\delta}.
+\]
+\end{theorem}
+
+\subsection*{The difficulty and the idea}
+When a proper set of the intensities has zero sum, there need not be a bound on the trajectories which is uniform in the initial data. For example, two vortices with intensities $a$ and $-a$ at distance $r$ translate together with speed $|a|/(2\pi r)$, so in the time $T$ they travel a distance $|a|T/(2\pi r)$, which has no bound as $r\to0$. Such a pair inside a larger system moves almost in this way while the other vortices are far from it, and the centre of vorticity of the whole system gives no control of it. The integral argument needs the singular functions to be integrable over the region which the flow can reach, and that region is no longer bounded.
+
+The way around this is that a set of vortices which has moved far from everything else must still be nearly balanced. Let $\max_i|x_i(0)|<R$, let $t<T$, and let $D$ be a set of indices such that the vortices of $D$ are at distance at least $l$ from the other vortices and from the disc of radius $R$ at time $t$, and have diameter at most $Nl$. Then, if $l$ is large enough,
+\begin{equation}\label{idea}
+ \sum_{i\in D}a_i=0\qquad\text{and}\qquad\Bigl|\sum_{i\in D}a_ix_i(t)\Bigr|\le\frac{c}{l}
+\end{equation}
+with $c$ independent of $D$, $l$ and the initial configuration (Lemma~\ref{far}, Figure~\ref{fig:cutoff}). The sets of far vortices can be organised in a tree so that \eqref{idea} applies to one set for each cluster of nearby vortices. Then the area $l^2$ available to the position of a far cluster is paid for by the area $l^{-2}$ to which its moment is confined. This bounds the volume of the region reached, up to powers of $\log\Lambda$, uniformly in $\Lambda$. The velocities are integrated over that region, and the only term which this count does not settle comes from a tight pair $a,-a$. There the conservation of $H$ forces a second pair of vortices, of intensities of equal sign, to be very close as well, and this costs a negative power of $\Lambda$ in volume.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95]
+\draw[fill=black!8] (0,0) circle (1.1);
+\node at (0,-0.65) {$|z|<R$};
+\foreach \x/\y in {-0.5/0.3, 0.3/0.55, 0.55/-0.15}
+  \draw[fill=white] (\x,\y) circle (2pt);
+\draw[dashed] (6,0.4) circle (1.55);
+\fill (5.6,0.2) circle (2pt) node[left] {$a$};
+\fill (6.4,0.7) circle (2pt) node[right] {$-a$};
+\node at (6,-0.55) {$D$};
+\node[right] at (7.6,0.4) {support of $\chi$};
+\draw[<->] (1.1,0) -- node[above] {at least $l$} (4.95,0.2);
+\end{tikzpicture}
+\caption{The initial positions of all vortices lie in the disc of radius $R$, where the cut-off $\chi$ vanishes. At time $t$ the vortices of $D$ are far from the disc and from the other vortices, and $\chi=1$ near them. Testing against $l^2\chi$ and against $l\,e\cdot(z-p)\chi$ gives \eqref{idea}.}
+\label{fig:cutoff}
+\end{figure}
+
+\subsection*{Relation to earlier arguments}
+The integral argument for trajectories which remain bounded is that of Marchioro and Pulvirenti \cite{MP}. The identity behind \eqref{idea} is the symmetrised weak formulation of the Euler equations of Delort \cite{Delort} and Schochet \cite{Schochet}; see \cite{GP} for its use for point vortices. That the moment $\sum_{i\in D}a_ix_i$ of a well separated set of vortices changes slowly is how \cite{MP}, and after it \cite[Propositions~2.1 and~2.3]{GC} and \cite[Lemma~5]{Zbarsky}, bound trajectories when the relevant sums of intensities do not vanish. In \eqref{idea} the vanishing of the sum is a conclusion, obtained by testing against a cut-off function which is zero at all initial positions. The organisation of the far vortices by a minimal spanning tree \cite{Kruskal} and the use of the energy for tight pairs serve the volume count.
+
+Section~\ref{sec:bounded} shows that, for all intensities, the initial configurations whose trajectory stays bounded and collapses form a null set. It remains to show that almost no trajectory becomes unbounded. Section~\ref{sec:far} proves \eqref{idea}, Section~\ref{sec:tree} builds the tree, and Section~\ref{sec:volume} estimates the volume and proves both theorems. Section~\ref{sec:open} lists open problems.
+
+\section{Trajectories which stay bounded}\label{sec:bounded}
+
+We write $|E|$ for the Lebesgue measure of $E$, and $\Phi_t x$ for the solution of \eqref{system} at time $t$, defined on $\{\tau>t\}$. The vector field is smooth on $\Om$ and divergence free, so $\Phi_t$ is injective and preserves Lebesgue measure. Hence for every Borel function $\psi\ge0$ and $t\ge0$,
+\begin{equation}\label{liouville}
+ \int_{\{\tau>t\}}\psi(\Phi_tx)\dd x\le\int_\Om\psi(y)\dd y .
+\end{equation}
+The energy \eqref{energy} is constant along solutions, and a solution with $\tau(x)<\infty$ leaves every compact subset of $\Om$. Since $t\mapsto x(-t)$ solves \eqref{system} with the intensities $-a_i$, it suffices to prove Theorem~\ref{main} for positive times. For $N=1$ the vortex does not move, so let $N\ge2$. Throughout, $R>0$ and $T>0$ are fixed and
+\[
+ B=\{x\in\Om:\ |x_i|<R\ \text{for all }i\}.
+\]
+
+\begin{lemma}\label{bounded}
+Let $L>0$. The set $\mathcal D$ of $x\in B$ with $\tau(x)\le T$ and $|x_i(t)|\le L$ for all $i$ and all $t<\tau(x)$ has measure zero.
+\end{lemma}
+
+\begin{proof}
+Put $d_{ij}=|x_i-x_j|$. In $v_i-v_j$ the direct interaction of $i$ and $j$ is $(a_i+a_j)K(x_i-x_j)$, which is orthogonal to $x_i-x_j$, and $|K(p)-K(q)|=|p-q|/(2\pi|p||q|)$. Hence
+\[
+ \Bigl|\frac{\dd}{\dd t}d_{ij}\Bigr|\le\sum_{m\ne i,j}\frac{|a_m|\,d_{ij}}{2\pi\,d_{im}d_{jm}} .
+\]
+It follows that $F=\sum_{i<j}d_{ij}^{-1}$ satisfies $|\dd F/\dd t|\le W$, where
+\[
+ W=\sum_{i<j}\sum_{m\ne i,j}\frac{|a_m|}{2\pi\,d_{ij}d_{im}d_{jm}} .
+\]
+The function $W$ is integrable over $\{|x_i|\le L\ \text{for all }i\}$. Indeed, let $0<|u|\le 2L$. The discs $|s|<|u|/2$ and $|s-u|<|u|/2$ each contribute at most $2\pi$ to the integral below, and outside them $|s-u|\ge|s|/3$, so
+\[
+ \int_{|s|\le2L}\frac{\dd s}{|s|\,|s-u|}\le 4\pi+6\pi\log\frac{4L}{|u|},
+\]
+and the right side divided by $|u|$ is integrable over $|u|\le2L$. Apply this with $u=x_j-x_i$ and $s=x_m-x_i$.
+
+Since $\tau\le T$ on $\mathcal D$, Tonelli's theorem and \eqref{liouville} give
+\[
+ \int_{\mathcal D}\int_0^{\tau(x)}\Bigl|\frac{\dd F}{\dd t}\Bigr|(\Phi_tx)\dd t\dd x
+ \le\int_0^T\int_{\mathcal D\cap\{\tau>t\}}W(\Phi_tx)\dd x\dd t
+ \le T\int_{\{|y_i|\le L\}}W(y)\dd y<\infty .
+\]
+Hence for almost every $x\in\mathcal D$ the function $F$ stays bounded on $[0,\tau(x))$. All mutual distances then stay away from zero and the positions stay bounded, so the solution remains in a compact subset of $\Om$. This contradicts $\tau(x)<\infty$. Therefore $|\mathcal D|=0$.
+\end{proof}
+
+\section{Sets of vortices far from the rest}\label{sec:far}
+
+The two statements in \eqref{idea} come from testing the system against functions built from a cut-off. For a set of indices $S$ let
+\[
+ A_S=\sum_{i\in S}a_i,\qquad M_S(y)=\sum_{i\in S}a_iy_i,
+\]
+and let $\kappa=\frac1{4\pi}\sum_{i\ne j}|a_ia_j|$.
+
+\begin{lemma}\label{symm}
+Let $f\in C^2(\R^2)$ with $\|D^2f\|\le\beta$ everywhere, in operator norm. If $x\in\Om$ and $0\le t<\tau(x)$, then
+\[
+ \Bigl|\sum_ka_kf(x_k(t))-\sum_ka_kf(x_k)\Bigr|\le\kappa\beta t .
+\]
+\end{lemma}
+
+\begin{proof}
+Since $K$ is odd,
+\[
+ \frac{\dd}{\dd t}\sum_ka_kf(x_k)=\sum_{k\ne m}a_ka_m\nabla f(x_k)\cdot K(x_k-x_m)
+ =\frac12\sum_{k\ne m}a_ka_m\bigl(\nabla f(x_k)-\nabla f(x_m)\bigr)\cdot K(x_k-x_m),
+\]
+and $|\nabla f(x_k)-\nabla f(x_m)|\le\beta|x_k-x_m|$ while $|K(x_k-x_m)|=1/(2\pi|x_k-x_m|)$.
+\end{proof}
+
+\begin{lemma}\label{far}
+There are $h\ge1$ and $c_1$, depending only on $N$, $a_1,\dots,a_N$ and $T$, with the following property. Let $x\in B$, $0\le t<\min(T,\tau(x))$, $y=\Phi_tx$, let $D$ be a non-empty set of indices, and let $l\ge h$ be such that $\diam\{y_i:i\in D\}\le Nl$, $|y_i-y_j|\ge l$ for $i\in D$ and $j\notin D$, and $|y_i|\ge R+l$ for $i\in D$. Then $A_D=0$ and $|M_D(y)|\le c_1/l$.
+\end{lemma}
+
+\begin{proof}
+Take a smooth $\eta\ge0$ supported in the closed unit disc with integral $1$, put $\eta_\varepsilon(z)=\varepsilon^{-2}\eta(z/\varepsilon)$, and let $\chi=1_U*\eta_{l/4}$ be the convolution of $\eta_{l/4}$ with the indicator of $U=\{z:\dist(z,\{y_i:i\in D\})<l/2\}$. Then $0\le\chi\le1$, $\chi=1$ where $\dist(z,\{y_i:i\in D\})\le l/4$, and $\chi=0$ where this distance is at least $3l/4$. So $\chi(y_i)=1$ for $i\in D$, and $\chi$ vanishes at every $y_j$ with $j\notin D$ and on the disc $|z|<R$. Moreover $|\nabla\chi|\le b_1/l$ and $\|D^2\chi\|\le b_2/l^2$, where $b_1=4\|\nabla\eta\|_{L^1}$ and $b_2=16\|D^2\eta\|_{L^1}$ do not depend on the shape of $U$.
+
+The function $f_0=l^2\chi$ has $\|D^2f_0\|\le b_2$, vanishes at all the initial positions, and $\sum_ka_kf_0(y_k)=l^2A_D$. Lemma~\ref{symm} gives $l^2|A_D|\le\kappa b_2T$. Let $a_*$ be the smallest non-zero value of $|A_S|$ over all sets $S$, and let $h=1+(\kappa b_2T/a_*)^{1/2}$. Then $l\ge h$ implies $|A_D|<a_*$, so $A_D=0$.
+
+Now let $e$ be a unit vector, $p=y_i$ for some $i\in D$, and $f_1(z)=l\,e\cdot(z-p)\,\chi(z)$. On the support of $\chi$ we have $|z-p|\le(N+1)l$, so $\|D^2f_1\|\le 2b_1+(N+1)b_2$. Again $f_1$ vanishes at all the initial positions, and since $A_D=0$,
+\[
+ \sum_ka_kf_1(y_k)=l\,e\cdot\bigl(M_D(y)-A_Dp\bigr)=l\,e\cdot M_D(y).
+\]
+Lemma~\ref{symm} gives $l\,|e\cdot M_D(y)|\le\kappa\,(2b_1+(N+1)b_2)\,T=:c_1$ for every unit vector $e$.
+\end{proof}
+
+\section{A tree of clusters}\label{sec:tree}
+
+To apply Lemma~\ref{far} we need, around each group of nearby vortices which is far from the disc, a larger set satisfying its hypotheses at a suitable scale. A minimal spanning tree provides these sets. Let $x\in B$, $t<\min(T,\tau(x))$ and $y=\Phi_tx$. Consider the indices $1,\dots,N$ together with an extra index $0$ which stands for the disc $\{|z|\le R\}$. Give the pair $\{i,j\}$ the length $|y_i-y_j|$ and the pair $\{0,i\}$ the length $\max(|y_i|-R,0)$. Join the pairs of length less than $h$, with $h$ as in Lemma~\ref{far}. Let $G$ be the set of indices joined to $0$, directly or through others, and let $K_1,\dots,K_p$ be the sets of indices in the remaining components. We call $K_1,\dots,K_p$ the \emph{clusters}. Put $R_0=R+Nh$. Then $|y_i|\le R_0$ for $i\in G$, each cluster has diameter at most $Nh$, and two indices in different sets among $G,K_1,\dots,K_p$ are at distance at least $h$. Lemma~\ref{far} with $l=h$ gives
+\begin{equation}\label{neutral}
+ A_{K_j}=0,\qquad\text{so }|K_j|\ge2\quad\text{and}\quad p\le\lfloor N/2\rfloor .
+\end{equation}
+
+Now take the $p+1$ sets $g=G\cup\{0\}$ and $K_1,\dots,K_p$ as vertices of a complete graph, where the length of an edge is the smallest length between a member of one set and a member of the other. Build a minimal spanning tree by Kruskal's algorithm \cite{Kruskal}: examine the edges in order of increasing length, breaking ties by a fixed rule, and keep an edge when it joins two components of the forest built so far. Root the tree at $g$. For each cluster $K_j$ let $e_j$ be the edge to its parent and $l_j\ge h$ its length, and let $D_j$ be the set of indices in the component of $K_j$ in the forest just before $e_j$ is added. Thus
+\[
+ D_j=K_j\cup\bigcup_{i\in I_j}K_i,
+\]
+where $I_j$ is a set of descendants of $K_j$ in the rooted tree; see Figure~\ref{fig:tree}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95]
+\draw[fill=black!8] (0,0) circle (0.8);
+\node at (0,0) {$g$};
+\draw (4.2,0) circle (0.55); \node at (4.2,0) {$K_1$};
+\draw (6,1.2) circle (0.55); \node at (6,1.2) {$K_2$};
+\draw (6.4,-1.2) circle (0.55); \node at (6.4,-1.2) {$K_3$};
+\draw[thick] (0.8,0) -- node[above] {$e_1$} (3.65,0);
+\draw[thick] (4.66,0.3) -- node[above left] {$e_2$} (5.54,0.9);
+\draw[thick] (4.6,-0.38) -- node[below left] {$e_3$} (5.95,-0.9);
+\draw[dashed] (5.45,0) ellipse (2.0 and 2.1);
+\node at (7.95,0) {$D_1$};
+\end{tikzpicture}
+\caption{A tree with three clusters and $l_2<l_3<l_1$. Here $D_2=K_2$, $D_3=K_3$ and $D_1=K_1\cup K_2\cup K_3$, so that $\nu_2=\mu_2$, $\nu_3=\mu_3$ and $\nu_1=\mu_1+\mu_2+\mu_3$ in \eqref{triangular}.}
+\label{fig:tree}
+\end{figure}
+
+\begin{lemma}\label{moments}
+For every $j$ we have $A_{D_j}=0$ and $|M_{D_j}(y)|\le c_1/l_j$.
+\end{lemma}
+
+\begin{proof}
+The set $D_j$ does not contain $g$, since $e_j$ lies on the path from $K_j$ to $g$ and has not yet been added. No index of $D_j$ is at distance less than $l_j$ from an index outside $D_j$ or from the index $0$. Indeed, such a pair would join a set $X$ inside the component of $D_j$ to a set $X'$ outside it with length less than $l_j$. The edge $XX'$ was then examined before $e_j$, and after that $X$ and $X'$ are connected, so $X'$ belongs to the same component as $X$. Hence $|y_i-y_k|\ge l_j$ and $|y_i|\ge R+l_j$ for $i\in D_j$ and $k\notin D_j$. Finally, the indices of $D_j$ are chained by steps of length at most $l_j$, so their diameter is at most $Nl_j$. Now apply Lemma~\ref{far}.
+\end{proof}
+
+Put $\mu_j=M_{K_j}(y)$ and $\nu_j=M_{D_j}(y)$. Then
+\begin{equation}\label{triangular}
+ \nu_j=\mu_j+\sum_{i\in I_j}\mu_i .
+\end{equation}
+Since $I_j$ consists of descendants of $K_j$, this is a unit triangular change of variables with integer coefficients. Hence $\mu_j=\sum_ic_{ji}\nu_i$ with integers $c_{ji}$ which are bounded in terms of $N$, where $c_{jj}=1$.
+
+Finally let $q_j$ be the smallest index in $K_j$ and $z_j=y_{q_j}$. From the definition of $l_j$, if the parent of $K_j$ is a cluster $K_i$ then $|z_j-z_i|\le(2N+1)\,l_j$, and if the parent is $g$ then $|z_j|\le R_0+Nh+l_j$. Since $l_j\ge h\ge1$, in both cases
+\begin{equation}\label{positions}
+ |z_j-z_{\mathrm{par}}|\le C_0l_j,
+\end{equation}
+where $z_{\mathrm{par}}$ is the point $z_i$ of the parent, or $0$ if the parent is $g$, and $C_0$ depends only on $N$, $a_1,\dots,a_N$, $R$ and $T$.
+
+\section{The volume estimate}\label{sec:volume}
+
+This section bounds the integral of the velocities over the configurations which are reached at distance about $\Lambda$, and deduces both theorems. Fix $n\ge0$. For $\Lambda>R_0$ let $Y$ be the set of points $y=\Phi_tx$ with $x\in B$, $|H(x)|\le n$, $t<\min(T,\tau(x))$ and $\Lambda\le\max_i|y_i|\le2\Lambda$. Let
+\[
+ V(y)=\sum_{q\ne s}\frac{|a_s|}{2\pi|y_q-y_s|},
+\]
+so that $\sum_q|v_q(y)|\le V(y)$, and let $\delta$ be as in Theorem~\ref{escape}. Constants $C$ below depend on $N$, $a_1,\dots,a_N$, $R$, $T$ and $n$ only, and may change from line to line.
+
+\begin{proposition}\label{volume}
+There is a Borel set $Y'\supset Y$ contained in $\{|H|\le n\}$ such that, for all large $\Lambda$,
+\[
+ \int_{Y'}V(y)\dd y\le C\,(\log\Lambda)^{\lfloor N/2\rfloor}\,\Lambda^{1-2\delta}.
+\]
+\end{proposition}
+
+\begin{proof}
+The set $Y$ is covered by pieces on which the combinatorics of the tree is fixed and each $l_j$ is fixed up to a factor two. Each piece has bounded volume, and the singularities of $V$ are then integrated pair by pair.
+
+For $y\in Y$ the \emph{type} of $y$ consists of the sets $G,K_1,\dots,K_p$, the tree, the order in which Kruskal's algorithm adds its edges, and the integers $m_j$ with $2^{m_j}\le l_j<2^{m_j+1}$. Since $\max_i|y_i|\ge\Lambda>R_0$, there is at least one cluster. Since $|y_i|\le2\Lambda$, we have $h\le l_j\le4\Lambda$, so $0\le m_j\le\log_2(4\Lambda)$. Hence there are at most $C(\log\Lambda)^{\lfloor N/2\rfloor}$ types. The sets $D_j$ and $I_j$ depend only on the type.
+
+For a type $\sigma$ let $E_\sigma$ be the set of $y\in\Om$ such that
+\begin{enumerate}
+\item[(E1)] $|y_i|\le R_0$ for $i\in G$, each cluster has diameter at most $Nh$, and two indices in different sets among $G,K_1,\dots,K_p$ are at distance at least $h$;
+\item[(E2)] $|z_j-z_{\mathrm{par}}|\le 2C_0\,2^{m_j}$ for all $j$;
+\item[(E3)] $|M_{D_j}(y)|\le c_1\,2^{-m_j}$ for all $j$;
+\item[(E4)] $|H(y)|\le n$.
+\end{enumerate}
+By Section~\ref{sec:tree}, Lemma~\ref{moments}, \eqref{positions} and the conservation of $H$, every $y\in Y$ belongs to $E_\sigma$ for its type $\sigma$. Let $Y'$ be the union of the sets $E_\sigma$. It suffices to show that for every type and every pair $q\ne s$,
+\begin{equation}\label{goal}
+ \int_{E_\sigma}\frac{\dd y}{|y_q-y_s|}\le C\,\Lambda^{1-2\delta}.
+\end{equation}
+
+\subsection*{Coordinates}
+Use as coordinates $y_i$ for $i\in G$ and, for each cluster, the point $z_j$ and the vector $w_j=(y_v-z_j)_{v\in K_j,\,v\ne q_j}$. This change of variables has unit Jacobian. Since $A_{K_j}=0$, the moment $\mu_j=\sum_{v\in K_j}a_v(y_v-z_j)$ is a linear function of $w_j$, surjective onto $\R^2$. Change $w_j$ linearly to $(\mu_j,r_j)$ with $r_j\in\R^{2(|K_j|-2)}$. On $E_\sigma$ we have $|r_j|\le C$. Up to a constant Jacobian, $E_\sigma$ is therefore contained in the set where $|y_i|\le R_0$ for $i\in G$, the points $z_j$ satisfy (E2), the moments satisfy (E3) and $|r_j|\le C$.
+
+The volume of this set is bounded independently of $\Lambda$. Integrating the points $z_j$ from the leaves of the tree towards its root gives a factor at most $C\,2^{2m_j}$ for each cluster. Then change variables from $(\mu_j)$ to $(\nu_j)$ by \eqref{triangular}, with Jacobian one; (E3) gives a factor at most $C\,2^{-2m_j}$ for each cluster. The other variables range over bounded sets.
+
+We now insert the factor $1/|y_q-y_s|$ and distinguish four cases.
+
+\subsection*{Two indices joined to the disc, or in different sets}
+If $q,s\in G$, then $1/|y_q-y_s|$ is integrable over the product of two bounded discs. If $q$ and $s$ lie in different sets among $G,K_1,\dots,K_p$, then $|y_q-y_s|\ge h\ge1$ on $E_\sigma$. In both cases the integral in \eqref{goal} is at most $C$.
+
+\subsection*{A cluster with at least three vortices}
+Let $q,s\in K_j$ with $|K_j|\ge3$, and let $d=y_q-y_s$. The linear map $w_j\mapsto(\mu_j,d)$ is surjective onto $\R^4$: displacing a third vortex of $K_j$ changes $\mu_j$ and not $d$, and displacing $y_q$ changes $d$. So we may take $\mu_j$ and $d$ as coordinates of $w_j$, with further coordinates in a bounded set. There are finitely many such choices, so the constants are uniform. Since $\int_{|d|\le C}|d|^{-1}\dd d<\infty$, the integral is at most $C$.
+
+\subsection*{A cluster with two vortices}
+Let $K_j=\{q,s\}$. By \eqref{neutral} we have $a_s=-a_q$, so $\mu_j=a_q(y_q-y_s)$ and
+\[
+ \frac1{|y_q-y_s|}=\frac{|a_q|}{|\mu_j|}=\frac{|a_q|}{\bigl|\sum_ic_{ji}\nu_i\bigr|}.
+\]
+Let $J=\{i:c_{ji}\ne0\}$; it contains $j$. Let $i\in J$ and integrate first in $\nu_i$. For $b\in\R^2$ and a non-zero integer $c$,
+\[
+ \int_{|\nu|\le\rho}\frac{\dd\nu}{|c\,\nu+b|}\le\int_{|\nu|\le\rho}\frac{\dd\nu}{|c\,\nu|}\le 2\pi\rho,
+\]
+since $1/|\nu|$ is radially decreasing. So the integral over $\nu_i$ is at most $C\,2^{-m_i}$, where the volume estimate had $C\,2^{-2m_i}$. Hence the integral over $E_\sigma$ is at most $C\,2^{m_i}$. This holds for every $i\in J$, so it is at most $C\,2^{m_*}$ with $m_*=\min_{i\in J}m_i\le m_j$.
+
+If $2^{m_*}\le\Lambda^{1/2}$, this is at most $C\Lambda^{1/2}$.
+
+Let $2^{m_*}>\Lambda^{1/2}$. Then $|\nu_i|\le C\Lambda^{-1/2}$ for all $i\in J$ on $E_\sigma$, so $|y_q-y_s|\le C\Lambda^{-1/2}$: the pair is very tight. We use the energy. For a cluster $K$ and another set $X$ among $G,K_1,\dots,K_p$, fix $u_0\in K$. Because $A_K=0$,
+\[
+ \sum_{u\in K,\,v\in X}a_ua_v\log|y_u-y_v|=\sum_{v\in X}a_v\sum_{u\in K}a_u\log\frac{|y_u-y_v|}{|y_{u_0}-y_v|}.
+\]
+Both distances in the quotient are at least $h$ and they differ by at most $Nh$, so the logarithm is at most $\log(N+1)$ in absolute value. Thus the terms of $H$ which couple different sets are bounded, although the individual logarithms can be of size $\log\Lambda$. Within one set all distances are at most a constant. So a term $-(a_ua_v/2\pi)\log|y_u-y_v|$ with $a_ua_v<0$ is at most $C$, and with $a_ua_v>0$ it is at most $(a_ua_v/2\pi)\log^+(1/|y_u-y_v|)$. The term of the pair $\{q,s\}$ itself is
+\[
+ \frac{a_q^2}{2\pi}\log|y_q-y_s|\le-\frac{a_q^2}{4\pi}\log\Lambda+C .
+\]
+Let $P$ be the set of pairs $\{u,v\}$ with $a_ua_v>0$ which lie inside $G$ or inside one cluster. Since $H\ge-n$, we obtain
+\[
+ \sum_{\{u,v\}\in P}\frac{a_ua_v}{2\pi}\log^+\frac1{|y_u-y_v|}\ge\frac{\min_ia_i^2}{4\pi}\log\Lambda-C .
+\]
+If $P$ is empty, then $E_\sigma$ is empty for large $\Lambda$. Otherwise, as $P$ has at most $N^2/2$ elements, some pair in $P$ satisfies $|y_u-y_v|\le C\Lambda^{-\delta}$.
+
+A pair with $a_ua_v>0$ does not form a two-element cluster, by \eqref{neutral}. So $\{u,v\}$ lies in $G$, or in a cluster $K_k$ with $|K_k|\ge3$, where $k\ne j$. In both cases $y_u-y_v$ can be taken as a coordinate independent of all the moments, as in the previous case. The condition $|y_u-y_v|\le C\Lambda^{-\delta}$ then costs a factor $C\Lambda^{-2\delta}$. Integrating in $\nu_i$ as before on this part of $E_\sigma$, and summing over the finitely many pairs in $P$, we find
+\[
+ \int_{E_\sigma}\frac{\dd y}{|y_q-y_s|}\le C\,2^{m_*}\,\Lambda^{-2\delta}\le C\,\Lambda^{1-2\delta},
+\]
+because $m_*\le m_j$ and $2^{m_j}\le4\Lambda$ for every type.
+
+Since $\delta\le1/N^2\le1/4$, we have $\Lambda^{1/2}\le\Lambda^{1-2\delta}$, so \eqref{goal} holds in all cases. Summing \eqref{goal} over the pairs and the at most $C(\log\Lambda)^{\lfloor N/2\rfloor}$ types gives the proposition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{escape}]
+Let $E$ be the set in the statement and take $\Lambda$ large, in particular $\Lambda>R_0$. The function $\rho(t)=\max_i|x_i(t)|$ is locally Lipschitz, $|\rho'(t)|\le V(x(t))$ for almost every $t$, and $\rho(0)<R<\Lambda$. For $x\in E$ the function $\rho$ passes from $\Lambda$ to $2\Lambda$ before the time $\min(T,\tau(x))$, so
+\[
+ \Lambda\le\int_0^{\min(T,\tau(x))}1_{\{\Lambda\le\rho(t)\le2\Lambda\}}\,V(x(t))\dd t .
+\]
+When $\Lambda\le\rho(t)\le2\Lambda$, the point $\Phi_tx$ belongs to $Y$, hence to $Y'$. Integrating over $E$ and using \eqref{liouville},
+\[
+ \Lambda\,|E|\le\int_0^T\int_{\{\tau>t\}}(1_{Y'}V)(\Phi_tx)\dd x\dd t\le T\int_{Y'}V(y)\dd y .
+\]
+Proposition~\ref{volume} gives the bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By Theorem~\ref{escape} the measure of the set in its statement tends to zero as $\Lambda\to\infty$, and these sets decrease with $\Lambda$. So for almost every $x\in B$ with $|H(x)|\le n$ the trajectory is bounded on $[0,\min(T,\tau(x)))$. As $n$ is arbitrary, the same holds for almost every $x\in B$. Among these, the points with $\tau(x)\le T$ belong to the union over integers $L$ of the sets of Lemma~\ref{bounded}, which is null. Hence $\tau>T$ almost everywhere on $B$. As $T$ and $R$ are arbitrary, $\tau=\infty$ almost everywhere on $\Om$. Time reversal gives the same for negative times. A configuration with $\tau=\infty$ has no collapse at any finite time, and the complement of $\Om$ is null.
+\end{proof}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{Surface quasi-geostrophic kernels.} Replace $K$ by the kernel with $|K_\alpha(z)|$ proportional to $|z|^{-\alpha}$, $1<\alpha<3$; the surface quasi-geostrophic case is $\alpha=2$. When no non-empty proper set of intensities has zero sum, the set of collapses is null \cite[Theorem~2.7]{GC}. Is it null for all intensities? The argument above stops at Lemma~\ref{symm}: the symmetrised term is of size $|x_k-x_m|^{1-\alpha}$, which is unbounded, so neither statement in \eqref{idea} follows. For $\alpha\ge2$ there is a second obstruction: $|z|^{-\alpha}$ is not locally integrable in the plane, so the volume count of Proposition~\ref{volume} does not by itself control the integral of the velocities.
+\item \emph{The rate in Theorem~\ref{escape}.} What is the true order of the measure in Theorem~\ref{escape} as $\Lambda\to\infty$? The exponent $2\delta$ is not the true order in general: for $N=2$ with $a_2=-a_1$ the conservation of $H$ bounds the separation from below, and the set is empty for large $\Lambda$. The argument for Proposition~\ref{volume} loses in at least two places. It retains only one pair with $a_ua_v>0$, found by averaging over at most $N^2/2$ pairs, and it replaces $2^{m_*}$ by its largest possible value $4\Lambda$.
+\item \emph{Growth in time.} When no non-empty set of intensities has zero sum, the displacement of each vortex over a time $t$ is at most of order $\sqrt t$ \cite{Zbarsky}. When some set has zero sum, a distant pair can move linearly in $t$. What is the order of growth of $\max_i|x_i(t)|$ as $t\to\infty$ for almost every initial configuration? The argument above stops at Lemma~\ref{far}, whose constants grow with the time horizon: the threshold $h$ is of order $\sqrt T$ and $c_1$ is of order $T$. A bound in $t$ needs the dependence of the constant of Proposition~\ref{volume} on $T$, which has to be followed through every piece of the cover.
+\item \emph{Unbounded solutions.} Is there a solution of \eqref{system} whose positions are unbounded on a finite time interval? The question is raised in \cite{GC}. By Theorem~\ref{main} such initial configurations form a null set. The argument above stops there, since Lemma~\ref{bounded} and Theorem~\ref{escape} are estimates of integrals over initial data and say nothing about a particular configuration. For the same reason it gives no bound on the Hausdorff dimension of the set of collapses.
+\item \emph{The half-plane.} Does the conclusion of Theorem~\ref{main} hold in the half-plane, for all intensities? There a single vortex of intensity $a$ at distance $d$ from the boundary, far from the others, travels with speed close to $|a|/(4\pi d)$. So a set of vortices far from everything else need not have total intensity zero, and the first statement of \eqref{idea} fails. The argument above stops at Lemma~\ref{symm}: the interaction of a vortex with its own image produces a term proportional to the derivative of $f$ along the boundary divided by $d$, which $\|D^2f\|$ does not control. Bounded domains are covered by \cite{Donati}.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination. The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+This work is part of a research program on mathematical research by AI agents~\cite{BrainFramework,MathBrainPaper,MathBrainRepo}.
+
+\section*{Data availability}
+No data were generated or analysed. The proofs do not rely on computer calculations.
+
+\section*{Competing interests}
+The author holds equity in Convex Nexus Capital and has a management role there. This entity is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+The proofs of Theorems~\ref{main} and~\ref{escape} were found by AI agents running Anthropic's Claude (Sonnet models) on a cloud machine, in rounds of proof, refereeing by a different agent and revision. A further agent running Claude, which had taken no part in those rounds, read the proof adversarially and searched for earlier work. An agent running Claude (model Claude Sonnet 5.6) checked the steps and the bibliography and wrote the text. The question is Godard-Cadillac's conjecture \cite{GC}. The method of integrating over the initial configurations is due to Marchioro and Pulvirenti \cite{MP}, the symmetrised formulation used in Lemma~\ref{symm} to Delort and Schochet \cite{Delort,Schochet}, and the spanning tree algorithm to Kruskal \cite{Kruskal}. The earlier cases in the plane are due to Marchioro and Pulvirenti and to Godard-Cadillac \cite{MP,GC}, and the corresponding theorems in bounded domains to D\"urr and Pulvirenti and to Donati \cite{DP,Donati}. Those results are theirs. No formal proof system was used, and no person has refereed the proofs.
+
+\section*{Table of notation}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}l@{}}
+\toprule
+Symbol & Meaning & Section\\
+\midrule
+\endhead
+$N$, $a_i$, $\Om$, $K$, $v_i$ & number of vortices, intensities, configurations, kernel, velocities & 1\\
+$\tau$, $H$, $\delta$ & time of existence, energy, $\min a_i^2/(N^2\max a_i^2)$ & 1\\
+$|E|$, $\Phi_t$, $R$, $T$, $B$ & Lebesgue measure, flow, initial radius, time, initial data in the disc & 2\\
+$d_{ij}$, $F$, $W$ & distances, sum of their inverses, bound for its derivative & 2\\
+$A_S$, $M_S$, $\kappa$ & total intensity, moment, $\frac1{4\pi}\sum_{i\ne j}|a_ia_j|$ & 3\\
+$h$, $c_1$ & threshold and constant of Lemma~\ref{far} & 3\\
+$G$, $K_j$, $R_0$ & indices joined to the disc, clusters, $R+Nh$ & 4\\
+$g$, $e_j$, $l_j$, $D_j$, $I_j$ & root of the tree, edge to the parent, its length, merged set, its other clusters & 4\\
+$\mu_j$, $\nu_j$, $c_{ji}$, $z_j$, $C_0$ & moments of $K_j$ and $D_j$, coefficients, base point, constant in \eqref{positions} & 4\\
+$Y$, $Y'$, $V$, $E_\sigma$, $m_j$ & reached set, its cover, bound for the speed, pieces of the cover, dyadic scales & 5\\
+$w_j$, $r_j$, $J$, $m_*$, $P$ & coordinates of a cluster, clusters entering $\mu_j$, least scale, same-sign pairs & 5\\
+\bottomrule
+\end{longtable}
+\begin{thebibliography}{99}
+\bibitem{Aref} H.~Aref, \emph{Motion of three vortices}, Phys. Fluids \textbf{22} (1979), 393--400. \href{https://doi.org/10.1063/1.862605}{doi:10.1063/1.862605}.
+\bibitem{Delort} J.-M.~Delort, \emph{Existence de nappes de tourbillon en dimension deux}, J. Amer. Math. Soc. \textbf{4} (1991), 553--586. \href{https://doi.org/10.1090/S0894-0347-1991-1102579-6}{doi:10.1090/S0894-0347-1991-1102579-6}.
+\bibitem{Donati} M.~Donati, \emph{Two-dimensional point vortex dynamics in bounded domains: global existence for almost every initial data}, SIAM J. Math. Anal. \textbf{54} (2022), 79--113. \href{https://arxiv.org/abs/2106.08288}{arXiv:2106.08288}. Numbering refers to the arXiv version.
+\bibitem{DP} D.~D\"urr and M.~Pulvirenti, \emph{On the vortex flow in bounded domains}, Comm. Math. Phys. \textbf{85} (1982), 265--273. \href{https://doi.org/10.1007/BF01254459}{doi:10.1007/BF01254459}.
+\bibitem{GR} C.~Geldhauser and M.~Romito, \emph{Point vortices for inviscid generalized surface quasi-geostrophic models}, Discrete Contin. Dyn. Syst. Ser. B \textbf{25} (2020), 2583--2606. \href{https://arxiv.org/abs/1812.05166}{arXiv:1812.05166}. Numbering refers to the arXiv version.
+\bibitem{GC} L.~Godard-Cadillac, \emph{Vortex collapses for the Euler and quasi-geostrophic models}, Discrete Contin. Dyn. Syst. \textbf{42} (2022), no.~7, 3143--3168. \href{https://arxiv.org/abs/2101.11258}{arXiv:2101.11258}. Numbering refers to the third arXiv version.
+\bibitem{GP} F.~Grotto and U.~Pappalettera, \emph{Burst of point vortices and non-uniqueness of 2D Euler equations}, Arch. Ration. Mech. Anal. \textbf{245} (2022), 89--125. \href{https://arxiv.org/abs/2011.13329}{arXiv:2011.13329}. Statements refer to the arXiv version.
+\bibitem{Kruskal} J.~B.~Kruskal, \emph{On the shortest spanning subtree of a graph and the traveling salesman problem}, Proc. Amer. Math. Soc. \textbf{7} (1956), 48--50. \href{https://doi.org/10.1090/S0002-9939-1956-0078686-7}{doi:10.1090/S0002-9939-1956-0078686-7}.
+\bibitem{MP} C.~Marchioro and M.~Pulvirenti, \emph{Mathematical theory of incompressible nonviscous fluids}, Applied Mathematical Sciences 96, Springer, New York, 1994. \href{https://doi.org/10.1007/978-1-4612-4284-0}{doi:10.1007/978-1-4612-4284-0}.
+\bibitem{Schochet} S.~Schochet, \emph{The weak vorticity formulation of the 2-D Euler equations and concentration-cancellation}, Comm. Partial Differential Equations \textbf{20} (1995), 1077--1104. \href{https://doi.org/10.1080/03605309508821124}{doi:10.1080/03605309508821124}.
+\bibitem{Zbarsky} S.~Zbarsky, \emph{Bounds on growth and impossibility of collapse for point vortex systems}, preprint, 2024. \href{https://arxiv.org/abs/2402.07316}{arXiv:2402.07316}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math research brain: description of the method with a worked example}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\end{thebibliography}
+
+\end{document}
